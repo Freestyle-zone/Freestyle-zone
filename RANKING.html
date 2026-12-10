@@ -1,0 +1,475 @@
+
+<style>
+
+    .ranking {
+        background-color: #1a1a1a;
+        border: 2px solid blue;
+        padding: 25px;
+        margin: 20px 0;
+        color: white;
+        font-family: Arial, sans-serif;
+    }
+
+    .ranking h2 {
+        color: red;
+        text-align: center;
+        font-size: 28px;
+    }
+
+    .neon-animado {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        font-size: 32px;
+        font-weight: bold;
+        letter-spacing: 3px;
+        margin: 20px 0;
+        animation: neon 3s infinite alternate;
+    }
+
+    @keyframes neon {
+        0% {
+            color: white;
+            text-shadow: 0 0 5px white,
+                         0 0 15px white;
+        }
+
+        50% {
+            color: blue;
+            text-shadow: 0 0 5px blue,
+                         0 0 15px blue,
+                         0 0 30px blue;
+        }
+
+        100% {
+            color: red;
+            text-shadow: 0 0 5px red,
+                         0 0 15px red,
+                         0 0 30px red;
+        }
+    }
+
+    .ranking-intro {
+        text-align: center;
+        color: white;
+        line-height: 1.6;
+    }
+
+    .tabla-ranking {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 25px;
+        text-align: center;
+    }
+
+    .tabla-ranking th {
+        background-color: blue;
+        color: white;
+        padding: 15px 8px;
+    }
+
+    .tabla-ranking td {
+        background-color: #292929;
+        color: white;
+        padding: 14px 8px;
+        border-bottom: 1px solid blue;
+    }
+
+    .tabla-ranking tr:hover td {
+        background-color: #444;
+    }
+
+    .tabla-ranking .primero {
+        color: gold;
+        font-weight: bold;
+    }
+
+    .tabla-ranking .segundo {
+        color: silver;
+        font-weight: bold;
+    }
+
+    .tabla-ranking .tercero {
+        color: #cd7f32;
+        font-weight: bold;
+    }
+
+    .puntos {
+        font-weight: bold;
+        color: red !important;
+    }
+
+    .criterios-ranking {
+        margin-top: 35px;
+        padding: 15px;
+        background-color: #101010;
+        border: 1px solid blue;
+    }
+
+    .criterios-ranking h3 {
+        color: red;
+        text-align: center;
+    }
+
+    .criterios-ranking h4 {
+        color: white;
+    }
+
+    .criterios-ranking p,
+    .criterios-ranking li {
+        color: white;
+        line-height: 1.6;
+    }
+
+    .criterios-ranking details {
+        border-bottom: 1px solid blue;
+        padding: 12px;
+    }
+
+    .criterios-ranking summary {
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .fuentes-ranking {
+        margin-top: 25px;
+        text-align: center;
+    }
+
+    .fuentes-ranking a {
+        color: #6495ff;
+    }
+
+    @media (max-width: 600px) {
+        .ranking {
+            padding: 10px;
+        }
+
+        .tabla-ranking th,
+        .tabla-ranking td {
+            padding: 9px 3px;
+            font-size: 12px;
+        }
+
+        .neon-animado {
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+    }
+</style>
+
+<section class="ranking">
+
+    <h2> RANKING MUNDIAL FREESTYLE</h2>
+
+    <div class="neon-animado">
+        EL FREESTYLE NO SE DETIENE
+    </div>
+
+    <div class="ranking-intro">
+        <p>CLASIFICACIÓN GENERAL FREESTYLE ZONE</p>
+        <p>TEMPORADA 2026 - 2027</p>
+        <p>Última revisión: noviembre de 2026</p>
+        <p>Clasificación propia basada en resultados competitivos y rendimiento.</p>
+    </div>
+
+    <table class="tabla-ranking">
+
+        <thead>
+            <tr>
+                <th>POS.</th>
+                <th>FREESTYLER</th>
+                <th>PAÍS</th>
+                <th>PUNTOS</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td class="primero"> 1.º</td>
+                <td>El Menor</td>
+                <td>🇨🇱 Chile</td>
+                <td class="puntos">940</td>
+            </tr>
+
+            <tr>
+                <td class="segundo"> 2.º</td>
+                <td>Gazir</td>
+                <td>🇪🇸 España</td>
+                <td class="puntos">930</td>
+            </tr>
+
+            <tr>
+                <td class="tercero"> 3.º</td>
+                <td>Chuty</td>
+                <td>🇪🇸 España</td>
+                <td class="puntos">925</td>
+            </tr>
+
+            <tr>
+                <td>4.º</td>
+                <td>Aczino</td>
+                <td>🇲🇽 México</td>
+                <td class="puntos">920</td>
+            </tr>
+
+            <tr>
+                <td>5.º</td>
+                <td>Teorema</td>
+                <td>🇨🇱 Chile</td>
+                <td class="puntos">845</td>
+            </tr>
+
+            <tr>
+                <td>6.º</td>
+                <td>Larrix</td>
+                <td>🇦🇷 Argentina</td>
+                <td class="puntos">815</td>
+            </tr>
+
+            <tr>
+                <td>7.º</td>
+                <td>Valles-T</td>
+                <td>🇨🇴 Colombia</td>
+                <td class="puntos">810</td>
+            </tr>
+
+            <tr>
+                <td>8.º</td>
+                <td>Jony Beltrán</td>
+                <td>🇲🇽 México</td>
+                <td class="puntos">790</td>
+            </tr>
+
+            <tr>
+                <td>9.º</td>
+                <td>Stuart</td>
+                <td>🇦🇷 Argentina</td>
+                <td class="puntos">780</td>
+            </tr>
+
+            <tr>
+                <td>10.º</td>
+                <td>Mecha</td>
+                <td>🇦🇷 Argentina</td>
+                <td class="puntos">750</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div class="criterios-ranking">
+
+        <h3> SISTEMA DE PUNTUACIÓN</h3>
+
+        <p>
+            Cada freestyler puede conseguir un máximo de
+            1.000 puntos. La puntuación se divide en seis
+            apartados diferentes.
+        </p>
+
+        <ul>
+            <li><strong>Títulos y campeonatos:</strong> 300 puntos.</li>
+            <li><strong>Nivel actual:</strong> 250 puntos.</li>
+            <li><strong>Resultados internacionales:</strong> 200 puntos.</li>
+            <li><strong>Regularidad:</strong> 100 puntos.</li>
+            <li><strong>Victorias ante rivales de alto nivel:</strong> 100 puntos.</li>
+            <li><strong>Actividad competitiva:</strong> 50 puntos.</li>
+        </ul>
+
+        <h3> DESGLOSE DE PUNTUACIONES</h3>
+
+        <details>
+            <summary>1.º EL MENOR - 940 PUNTOS</summary>
+            <p>Títulos: 270 / 300</p>
+            <p>Nivel actual: 245 / 250</p>
+            <p>Resultados internacionales: 200 / 200</p>
+            <p>Regularidad: 85 / 100</p>
+            <p>Victorias ante rivales de alto nivel: 90 / 100</p>
+            <p>Actividad: 50 / 50</p>
+            <p><strong>Total: 940 puntos</strong></p>
+        </details>
+
+        <details>
+            <summary>2.º GAZIR - 930 PUNTOS</summary>
+            <p>Títulos: 250 / 300</p>
+            <p>Nivel actual: 245 / 250</p>
+            <p>Resultados internacionales: 190 / 200</p>
+            <p>Regularidad: 95 / 100</p>
+            <p>Victorias ante rivales de alto nivel: 100 / 100</p>
+            <p>Actividad: 50 / 50</p>
+            <p><strong>Total: 930 puntos</strong></p>
+        </details>
+
+        <details>
+            <summary>3.º CHUTY - 925 PUNTOS</summary>
+            <p>Títulos: 290 / 300</p>
+            <p>Nivel actual: 235 / 250</p>
+            <p>Resultados internacionales: 180 / 200</p>
+            <p>Regularidad: 90 / 100</p>
+            <p>Victorias ante rivales de alto nivel: 90 / 100</p>
+            <p>Actividad: 40 / 50</p>
+            <p><strong>Total: 925 puntos</strong></p>
+        </details>
+
+        <details>
+            <summary>4.º ACZINO - 920 PUNTOS</summary>
+            <p>Títulos: 300 / 300</p>
+            <p>Nivel actual: 220 / 250</p>
+            <p>Resultados internacionales: 180 / 200</p>
+            <p>Regularidad: 90 / 100</p>
+            <p>Victorias ante rivales de alto nivel: 90 / 100</p>
+            <p>Actividad: 40 / 50</p>
+            <p><strong>Total: 920 puntos</strong></p>
+        </details>
+
+        <details>
+            <summary>5.º TEOREMA - 845 PUNTOS</summary>
+            <p>Títulos: 240 / 300</p>
+            <p>Nivel actual: 220 / 250</p>
+            <p>Resultados internacionales: 160 / 200</p>
+            <p>Regularidad: 90 / 100</p>
+            <p>Victorias ante rivales de alto nivel: 90 / 100</p>
+            <p>Actividad: 45 / 50</p>
+            <p><strong>Total: 845 puntos</strong></p>
+        </details>
+
+        <details>
+            <summary>6.º LARRIX - 815 PUNTOS</summary>
+            <p>Títulos: 220 / 300</p>
+            <p>Nivel actual: 220 / 250</p>
+            <p>Resultados internacionales: 155 / 200</p>
+            <p>Regularidad: 85 / 100</p>
+            <p>Victorias ante rivales de alto nivel: 90 / 100</p>
+            <p>Actividad: 45 / 50</p>
+            <p><strong>Total: 815 puntos</strong></p>
+        </details>
+
+        <details>
+            <summary>7.º VALLES-T - 810 PUNTOS</summary>
+            <p>Títulos: 220 / 300</p>
+            <p>Nivel actual: 215 / 250</p>
+            <p>Resultados internacionales: 160 / 200</p>
+            <p>Regularidad: 85 / 100</p>
+            <p>Victorias ante rivales de alto nivel: 85 / 100</p>
+            <p>Actividad: 45 / 50</p>
+            <p><strong>Total: 810 puntos</strong></p>
+        </details>
+
+        <details>
+            <summary>8.º JONY BELTRÁN - 790 PUNTOS</summary>
+            <p>Títulos: 230 / 300</p>
+            <p>Nivel actual: 195 / 250</p>
+            <p>Resultados internacionales: 145 / 200</p>
+            <p>Regularidad: 85 / 100</p>
+            <p>Victorias ante rivales de alto nivel: 90 / 100</p>
+            <p>Actividad: 45 / 50</p>
+            <p><strong>Total: 790 puntos</strong></p>
+        </details>
+
+        <details>
+            <summary>9.º STUART - 780 PUNTOS</summary>
+            <p>Títulos: 220 / 300</p>
+            <p>Nivel actual: 205 / 250</p>
+            <p>Resultados internacionales: 135 / 200</p>
+            <p>Regularidad: 90 / 100</p>
+            <p>Victorias ante rivales de alto nivel: 85 / 100</p>
+            <p>Actividad: 45 / 50</p>
+            <p><strong>Total: 780 puntos</strong></p>
+        </details>
+
+        <details>
+            <summary>10.º MECHA - 750 PUNTOS</summary>
+            <p>Títulos: 200 / 300</p>
+            <p>Nivel actual: 205 / 250</p>
+            <p>Resultados internacionales: 135 / 200</p>
+            <p>Regularidad: 85 / 100</p>
+            <p>Victorias ante rivales de alto nivel: 80 / 100</p>
+            <p>Actividad: 45 / 50</p>
+            <p><strong>Total: 750 puntos</strong></p>
+        </details>
+
+    </div>
+    <div class="criterios-ranking">
+
+        <h3> CONDICIONES PARA OBTENER PUNTOS</h3>
+
+        <h4>1. Títulos y campeonatos</h4>
+        <ul>
+            <li>Se valoran títulos internacionales, nacionales y ligas profesionales.</li>
+            <li>Un título internacional tiene más valor que una competición local.</li>
+            <li>Los títulos antiguos pierden peso con el paso del tiempo.</li>
+        </ul>
+
+        <h4>2. Nivel actual</h4>
+        <ul>
+            <li>Se analiza el rendimiento de los últimos 12 meses.</li>
+            <li>Se tienen en cuenta victorias, derrotas y calidad de las batallas.</li>
+            <li>Se valora la capacidad de competir contra los mejores.</li>
+        </ul>
+
+        <h4>3. Resultados internacionales</h4>
+        <ul>
+            <li>Se valoran las participaciones en finales internacionales.</li>
+            <li>Se premian los podios y las victorias en torneos importantes.</li>
+            <li>Se tiene en cuenta el nivel de los rivales.</li>
+        </ul>
+
+        <h4>4. Regularidad</h4>
+        <ul>
+            <li>Se premia mantener un nivel alto durante toda una temporada.</li>
+            <li>Se valoran las buenas posiciones en diferentes competiciones.</li>
+            <li>No basta con ganar una sola batalla importante.</li>
+        </ul>
+
+        <h4>5. Victorias ante rivales de alto nivel</h4>
+        <ul>
+            <li>Ganar a un campeón o a un freestyler del Top 10 tiene mayor valor.</li>
+            <li>Las victorias contra rivales de nivel similar también suman.</li>
+            <li>Se evita contar dos veces una misma victoria.</li>
+        </ul>
+
+        <h4>6. Actividad competitiva</h4>
+        <ul>
+            <li>Se valora competir regularmente.</li>
+            <li>Se tienen en cuenta los resultados recientes.</li>
+            <li>La inactividad prolongada puede reducir esta puntuación.</li>
+        </ul>
+      
+    </div>
+        
+
+    <div class="fuentes-ranking">
+
+        <h3>FUENTES DE CONSULTA</h3>
+
+        <p>
+            <a href="https://freestylestats.com/" target="_blank">
+                Freestyle Stats
+            </a>
+        </p>
+
+        <p>
+            <a href="https://www.redbull.com/int-es/event-series/red-bull-batalla"
+               target="_blank">
+                Red Bull Batalla
+            </a>
+        </p>
+
+        <p>
+            <a href="https://urbanroosters.com/" target="_blank">
+                Urban Roosters
+            </a>
+        </p>
+
+    </div>
+
+    <p style="text-align:center; margin-top:25px;">
+        RANKING PROPIO - FREESTYLE ZONE
+    </p>
+</section>
+<p style="text-align:center; margin-top:25px; font-family: Arial, sans-serif;">
+    <a href="index.html">VOLVER AL INICIO</a>
+</p>

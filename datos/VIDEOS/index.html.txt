@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freestyle Zone</title>
+
+    <!-- Conectar CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Conectar JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>🎤 Freestyle Zone</h1>
+        <p>El ritmo, las rimas y la cultura urbana</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#batallas">Batallas</a>
+        <a href="#freestylers">Freestylers</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <main>
+        <section id="inicio">
+            <h2>Bienvenido al mundo del freestyle</h2>
+            <p>
+                Descubre las mejores batallas, conoce a los MCs
+                más destacados y vive la cultura del freestyle rap.
+            </p>
+        </section>
+
+        <section id="batallas">
+            <article>
+                <h2>🔥 Las batallas de freestyle</h2>
+                <p>
+                    Dos MCs se enfrentan improvisando rimas,
+                    utilizando el ingenio, el flow y las respuestas.
+                </p>
+                <a class="boton"
+                   href="https://www.youtube.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Ver vídeos
+                </a>
+            </article>
+        </section>
+
+        <section id="freestylers">
+            <article>
+                <h2>🎤 Grandes freestylers</h2>
+                <p>
+                    Descubre a Chuty, Gazir, Aczino, Bnet
+                    y otros referentes de las batallas.
+                </p>
+            </article>
+
+            <article>
+                <h2>🏆 Competiciones</h2>
+                <p>
+                    Conoce competiciones como Red Bull Batalla y FMS.
+                </p>
+            </article>
+        </section>
+
+        <section id="contacto">
+            <h2>📩 Contacto</h2>
+            <p>¿Cuál es tu freestyler favorito?</p>
+
+            <button id="boton-contacto" class="boton">
+                ¡Dímelo!
+            </button>
+
+            <p id="mensaje"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Freestyle Zone | Cultura freestyle 🎤</p>
+    </footer>
+
+</body>
+</html>

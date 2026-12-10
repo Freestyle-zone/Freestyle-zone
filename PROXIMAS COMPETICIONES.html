@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROXIMAS COMPETICIONES - FREESTYLE ZONE</title>
+    <link rel="stylesheet" href="estilo.css">
+
+    <style>
+        .calendario {
+            background-color: #1a1a1a;
+            border: 2px solid blue;
+            padding: 25px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .calendario h2 {
+            color: red;
+            text-align: center;
+        }
+
+        .navegacion {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .navegacion a,
+        .navegacion span {
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .navegacion a:hover {
+            background-color: red;
+        }
+
+        .navegacion span {
+            background-color: grey;
+            cursor: not-allowed;
+        }
+
+        .pagina {
+            display: none;
+            background-color: #1a1a1a;
+            padding: 15px;
+        }
+
+
+
+        body:not(:has(.pagina:target))
+        #noviembre {
+            display: block;
+        }
+
+
+        .pagina:target {
+            display: block;
+        }
+
+     
+        body:has(#diciembre:target) #noviembre,
+        body:has(#enero:target) #noviembre,
+        body:has(#febrero:target) #noviembre,
+        body:has(#marzo:target) #noviembre,
+        body:has(.informacion details:target) #noviembre {
+            display: none;
+        }
+
+ 
+
+        body:has(#nov7:target) #noviembre,
+        body:has(#nov14:target) #noviembre,
+        body:has(#nov21:target) #noviembre,
+        body:has(#nov27:target) #noviembre,
+        body:has(#nov28:target) #noviembre {
+            display: block;
+        }
+
+        body:has(#dic4:target) #diciembre,
+        body:has(#dic5:target) #diciembre,
+        body:has(#dic6:target) #diciembre,
+        body:has(#dic10:target) #diciembre,
+        body:has(#dic12:target) #diciembre,
+        body:has(#dic26:target) #diciembre {
+            display: block;
+        }
+
+        body:has(#ene30:target) #enero,
+        body:has(#ene31:target) #enero {
+            display: block;
+        }
+
+        body:has(#feb6:target) #febrero,
+        body:has(#feb20:target) #febrero,
+        body:has(#feb27:target) #febrero {
+            display: block;
+        }
+
+        body:has(#mar6:target) #marzo,
+        body:has(#mar20:target) #marzo {
+            display: block;
+        }
+
+        .pagina h3 {
+            color: white;
+            text-align: center;
+            font-size: 25px;
+            margin: 20px 0;
+        }
+
+        .dias {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .nombre-dia {
+            color: red;
+            font-weight: bold;
+            padding: 10px;
+        }
+
+        .dia {
+            background-color: grey;
+            color: white;
+            padding: 18px 5px;
+            border: 2px solid transparent;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dia.competicion {
+            background-color: black;
+            border: 2px solid blue;
+            font-weight: bold;
+        }
+
+        .dia:hover {
+            background-color: red;
+        }
+
+        .informacion {
+            background-color: black;
+            border: 2px solid blue;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .informacion h2 {
+            color: red;
+            text-align: center;
+        }
+
+        .informacion details {
+            margin: 15px 0;
+            padding: 12px;
+            border-bottom: 1px solid blue;
+            display: none;
+        }
+
+        .informacion summary {
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+        }
+
+        .informacion p {
+            color: white;
+            margin: 12px 0;
+        }
+
+
+        body:not(:has(.pagina:target))
+        .informacion details[data-mes="0"],
+        body:has(#noviembre:target)
+        .informacion details[data-mes="0"],
+        body:has(#nov7:target)
+        .informacion details[data-mes="0"],
+        body:has(#nov14:target)
+        .informacion details[data-mes="0"],
+        body:has(#nov21:target)
+        .informacion details[data-mes="0"],
+        body:has(#nov27:target)
+        .informacion details[data-mes="0"],
+        body:has(#nov28:target)
+        .informacion details[data-mes="0"] {
+            display: block;
+        }
+
+
+
+        body:has(#diciembre:target)
+        .informacion details[data-mes="1"],
+        body:has(#dic4:target)
+        .informacion details[data-mes="1"],
+        body:has(#dic5:target)
+        .informacion details[data-mes="1"],
+        body:has(#dic6:target)
+        .informacion details[data-mes="1"],
+        body:has(#dic10:target)
+        .informacion details[data-mes="1"],
+        body:has(#dic12:target)
+        .informacion details[data-mes="1"],
+        body:has(#dic26:target)
+        .informacion details[data-mes="1"] {
+            display: block;
+        }
+
+
+
+        body:has(#enero:target)
+        .informacion details[data-mes="2"],
+        body:has(#ene30:target)
+        .informacion details[data-mes="2"],
+        body:has(#ene31:target)
+        .informacion details[data-mes="2"] {
+            display: block;
+        }
+
+   
+
+        body:has(#febrero:target)
+        .informacion details[data-mes="3"],
+        body:has(#feb6:target)
+        .informacion details[data-mes="3"],
+        body:has(#feb20:target)
+        .informacion details[data-mes="3"],
+        body:has(#feb27:target)
+        .informacion details[data-mes="3"] {
+            display: block;
+        }
+
+      
+
+        body:has(#marzo:target)
+        .informacion details[data-mes="4"],
+        body:has(#mar6:target)
+        .informacion details[data-mes="4"],
+        body:has(#mar20:target)
+        .informacion details[data-mes="4"] {
+            display: block;
+        }
+
+
+        .informacion details:target > p {
+            display: block;
+        }
+
+        .informacion details:target {
+            border: 2px solid blue;
+            padding: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .calendario {
+                padding: 10px;
+            }
+
+            .pagina {
+                padding: 5px;
+            }
+
+            .dias {
+                gap: 3px;
+            }
+
+            .dia {
+                padding: 12px 2px;
+                font-size: 14px;
+            }
+
+            .nombre-dia {
+                padding: 5px 2px;
+                font-size: 13px;
+            }
+
+            .navegacion {
+                gap: 10px;
+            }
+
+            .navegacion a,
+            .navegacion span {
+                padding: 9px 12px;
+                font-size: 16px;
+            }
+        }
+body:not(:has(:target)) #noviembre {
+    display: block !important;
+}
+
+
+.pagina {
+    display: none;
+}
+.pagina:target {
+    display: block !important;
+}
+body:has(#nov7:target) #noviembre,
+body:has(#nov14:target) #noviembre,
+body:has(#nov21:target) #noviembre,
+body:has(#nov27:target) #noviembre,
+body:has(#nov28:target) #noviembre {
+    display: block !important;
+}
+body:has(#dic4:target) #diciembre,
+body:has(#dic5:target) #diciembre,
+body:has(#dic6:target) #diciembre,
+body:has(#dic10:target) #diciembre,
+body:has(#dic12:target) #diciembre,
+body:has(#dic26:target) #diciembre {
+    display: block !important;
+}
+body:has(#ene30:target) #enero,
+body:has(#ene31:target) #enero {
+    display: block !important;
+}
+body:has(#feb6:target) #febrero,
+body:has(#feb20:target) #febrero,
+body:has(#feb27:target) #febrero {
+    display: block !important;
+}
+body:has(#mar6:target) #marzo,
+body:has(#mar20:target) #marzo {
+    display: block !important;
+}
+.informacion details {
+    display: none !important;
+}
+body:not(:has(:target)) .informacion details[data-mes="0"],
+body:has(#noviembre:target) .informacion details[data-mes="0"],
+body:has(#nov7:target) .informacion details[data-mes="0"],
+body:has(#nov14:target) .informacion details[data-mes="0"],
+body:has(#nov21:target) .informacion details[data-mes="0"],
+body:has(#nov27:target) .informacion details[data-mes="0"],
+body:has(#nov28:target) .informacion details[data-mes="0"] {
+    display: block !important;
+}
+body:has(#diciembre:target) .informacion details[data-mes="1"],
+body:has(#dic4:target) .informacion details[data-mes="1"],
+body:has(#dic5:target) .informacion details[data-mes="1"],
+body:has(#dic6:target) .informacion details[data-mes="1"],
+body:has(#dic10:target) .informacion details[data-mes="1"],
+body:has(#dic12:target) .informacion details[data-mes="1"],
+body:has(#dic26:target) .informacion details[data-mes="1"] {
+    display: block !important;
+}
+body:has(#enero:target) .informacion details[data-mes="2"],
+body:has(#ene30:target) .informacion details[data-mes="2"],
+body:has(#ene31:target) .informacion details[data-mes="2"] {
+    display: block !important;
+}
+body:has(#febrero:target) .informacion details[data-mes="3"],
+body:has(#feb6:target) .informacion details[data-mes="3"],
+body:has(#feb20:target) .informacion details[data-mes="3"],
+body:has(#feb27:target) .informacion details[data-mes="3"] {
+    display: block !important;
+}
+body:has(#marzo:target) .informacion details[data-mes="4"],
+body:has(#mar6:target) .informacion details[data-mes="4"],
+body:has(#mar20:target) .informacion details[data-mes="4"] {
+    display: block !important;
+}
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>FREESTYLE ZONE</h1>
+        <p>2026 - 2027 PROXIMAS COMPETICIONES</p>
+    </header>
+
+    <main>
+
+        <section class="calendario">
+
+            <h2>CALENDARIO DE COMPETICIONES</h2>
+
+      
+
+            <div class="pagina" id="noviembre">
+
+                <div class="navegacion">
+                    <span>❮</span>
+                    <span>NOVIEMBRE 2026</span>
+                    <a href="#diciembre">❯</a>
+                </div>
+
+                <h3>NOVIEMBRE 2026</h3>
+
+                <div class="dias">
+
+                    <div class="nombre-dia">L</div>
+                    <div class="nombre-dia">M</div>
+                    <div class="nombre-dia">X</div>
+                    <div class="nombre-dia">J</div>
+                    <div class="nombre-dia">V</div>
+                    <div class="nombre-dia">S</div>
+                    <div class="nombre-dia">D</div>
+
+                    <div class="dia"></div>
+                    <div class="dia"></div>
+                    <div class="dia"></div>
+                    <div class="dia"></div>
+                    <div class="dia"></div>
+                    <div class="dia"></div>
+                    <div class="dia">1</div>
+
+                    <div class="dia">2</div>
+                    <div class="dia">3</div>
+                    <div class="dia">4</div>
+                    <div class="dia">5</div>
+                    <div class="dia">6</div>
+                    <a class="dia competicion" href="#nov7">7</a>
+                    <div class="dia">8</div>
+
+                    <div class="dia">9</div>
+                    <div class="dia">10</div>
+                    <div class="dia">11</div>
+                    <div class="dia">12</div>
+                    <div class="dia">13</div>
+                    <a class="dia competicion" href="#nov14">14</a>
+                    <div class="dia">15</div>
+
+                    <div class="dia">16</div>
+                    <div class="dia">17</div>
+                    <div class="dia">18</div>
+                    <div class="dia">19</div>
+                    <div class="dia">20</div>
+                    <a class="dia competicion" href="#nov21">21</a>
+                    <div class="dia">22</div>
+
+                    <div class="dia">23</div>
+                    <div class="dia">24</div>
+                    <div class="dia">25</div>
+                    <div class="dia">26</div>
+                    <a class="dia competicion" href="#nov27">27</a>
+                    <a class="dia competicion" href="#nov28">28</a>
+                    <div class="dia">29</div>
+
+                    <div class="dia">30</div>
+
+                </div>
+
+            </div>
+
+
+            <div class="pagina" id="diciembre">
+
+                <div class="navegacion">
+                    <a href="#noviembre">❮</a>
+                    <span>DICIEMBRE 2026</span>
+                    <a href="#enero">❯</a>
+                </div>
+
+                <h3>DICIEMBRE 2026</h3>
+
+                <div class="dias">
+
+                    <div class="nombre-dia">L</div>
+                    <div class="nombre-dia">M</div>
+                    <div class="nombre-dia">X</div>
+                    <div class="nombre-dia">J</div>
+                    <div class="nombre-dia">V</div>
+                    <div class="nombre-dia">S</div>
+                    <div class="nombre-dia">D</div>
+
+                    <div class="dia"></div>
+                    <div class="dia">1</div>
+                    <div class="dia">2</div>
+                    <div class="dia">3</div>
+                    <a class="dia competicion" href="#dic4">4</a>
+                    <a class="dia competicion" href="#dic5">5</a>
+                    <a class="dia competicion" href="#dic6">6</a>
+
+                    <div class="dia">7</div>
+                    <div class="dia">8</div>
+                    <div class="dia">9</div>
+                    <a class="dia competicion" href="#dic10">10</a>
+                    <div class="dia">11</div>
+                    <a class="dia competicion" href="#dic12">12</a>
+                    <div class="dia">13</div>
+
+                    <div class="dia">14</div>
+                    <div class="dia">15</div>
+                    <div class="dia">16</div>
+                    <div class="dia">17</div>
+                    <div class="dia">18</div>
+                    <div class="dia">19</div>
+                    <div class="dia">20</div>
+
+                    <div class="dia">21</div>
+                    <div class="dia">22</div>
+                    <div class="dia">23</div>
+                    <div class="dia">24</div>
+                    <div class="dia">25</div>
+                    <a class="dia competicion" href="#dic26">26</a>
+                    <div class="dia">27</div>
+
+                    <div class="dia">28</div>
+                    <div class="dia">29</div>
+                    <div class="dia">30</div>
+                    <div class="dia">31</div>
+
+                </div>
+
+            </div>
+
+
+            <div class="pagina" id="enero">
+
+                <div class="navegacion">
+                    <a href="#diciembre">❮</a>
+                    <span>ENERO 2027</span>
+                    <a href="#febrero">❯</a>
+                </div>
+
+                <h3>ENERO 2027</h3>
+
+                <div class="dias">
+
+                    <div class="nombre-dia">L</div>
+                    <div class="nombre-dia">M</div>
+                    <div class="nombre-dia">X</div>
+                    <div class="nombre-dia">J</div>
+                    <div class="nombre-dia">V</div>
+                    <div class="nombre-dia">S</div>
+                    <div class="nombre-dia">D</div>
+
+                    <div class="dia"></div>
+                    <div class="dia"></div>
+                    <div class="dia"></div>
+                    <div class="dia"></div>
+                    <div class="dia">1</div>
+                    <div class="dia">2</div>
+                    <div class="dia">3</div>
+
+                    <div class="dia">4</div>
+                    <div class="dia">5</div>
+                    <div class="dia">6</div>
+                    <div class="dia">7</div>
+                    <div class="dia">8</div>
+                    <div class="dia">9</div>
+                    <div class="dia">10</div>
+
+                    <div class="dia">11</div>
+                    <div class="dia">12</div>
+                    <div class="dia">13</div>
+                    <div class="dia">14</div>
+                    <div class="dia">15</div>
+                    <div class="dia">16</div>
+                    <div class="dia">17</div>
+
+                    <div class="dia">18</div>
+                    <div class="dia">19</div>
+                    <div class="dia">20</div>
+                    <div class="dia">21</div>
+                    <div class="dia">22</div>
+                    <div class="dia">23</div>
+                    <div class="dia">24</div>
+
+                    <div class="dia">25</div>
+                    <div class="dia">26</div>
+                    <div class="dia">27</div>
+                    <div class="dia">28</div>
+                    <div class="dia">29</div>
+                    <a class="dia competicion" href="#ene30">30</a>
+                    <a class="dia competicion" href="#ene31">31</a>
+
+                </div>
+
+            </div>
+
+       
+
+            <div class="pagina" id="febrero">
+
+                <div class="navegacion">
+                    <a href="#enero">❮</a>
+                    <span>FEBRERO 2027</span>
+                    <a href="#marzo">❯</a>
+                </div>
+
+                <h3>FEBRERO 2027</h3>
+
+                <div class="dias">
+
+                    <div class="nombre-dia">L</div>
+                    <div class="nombre-dia">M</div>
+                    <div class="nombre-dia">X</div>
+                    <div class="nombre-dia">J</div>
+                    <div class="nombre-dia">V</div>
+                    <div class="nombre-dia">S</div>
+                    <div class="nombre-dia">D</div>
+
+                    <div class="dia">1</div>
+                    <div class="dia">2</div>
+                    <div class="dia">3</div>
+                    <div class="dia">4</div>
+                    <div class="dia">5</div>
+                    <a class="dia competicion" href="#feb6">6</a>
+                    <div class="dia">7</div>
+
+                    <div class="dia">8</div>
+                    <div class="dia">9</div>
+                    <div class="dia">10</div>
+                    <div class="dia">11</div>
+                    <div class="dia">12</div>
+                    <div class="dia">13</div>
+                    <div class="dia">14</div>
+
+                    <div class="dia">15</div>
+                    <div class="dia">16</div>
+                    <div class="dia">17</div>
+                    <div class="dia">18</div>
+                    <div class="dia">19</div>
+                    <a class="dia competicion" href="#feb20">20</a>
+                    <div class="dia">21</div>
+
+                    <div class="dia">22</div>
+                    <div class="dia">23</div>
+                    <div class="dia">24</div>
+                    <div class="dia">25</div>
+                    <div class="dia">26</div>
+                    <a class="dia competicion" href="#feb27">27</a>
+                    <div class="dia">28</div>
+
+                </div>
+
+            </div>
+
+   
+
+            <div class="pagina" id="marzo">
+
+                <div class="navegacion">
+                    <a href="#febrero">❮</a>
+                    <span>MARZO 2027</span>
+                    <span>❯</span>
+                </div>
+
+                <h3>MARZO 2027</h3>
+
+                <div class="dias">
+
+                    <div class="nombre-dia">L</div>
+                    <div class="nombre-dia">M</div>
+                    <div class="nombre-dia">X</div>
+                    <div class="nombre-dia">J</div>
+                    <div class="nombre-dia">V</div>
+                    <div class="nombre-dia">S</div>
+                    <div class="nombre-dia">D</div>
+
+                    <div class="dia">1</div>
+                    <div class="dia">2</div>
+                    <div class="dia">3</div>
+                    <div class="dia">4</div>
+                    <div class="dia">5</div>
+                    <a class="dia competicion" href="#mar6">6</a>
+                    <div class="dia">7</div>
+
+                    <div class="dia">8</div>
+                    <div class="dia">9</div>
+                    <div class="dia">10</div>
+                    <div class="dia">11</div>
+                    <div class="dia">12</div>
+                    <div class="dia">13</div>
+                    <div class="dia">14</div>
+
+                    <div class="dia">15</div>
+                    <div class="dia">16</div>
+                    <div class="dia">17</div>
+                    <div class="dia">18</div>
+                    <div class="dia">19</div>
+                    <a class="dia competicion" href="#mar20">20</a>
+                    <div class="dia">21</div>
+
+                    <div class="dia">22</div>
+                    <div class="dia">23</div>
+                    <div class="dia">24</div>
+                    <div class="dia">25</div>
+                    <div class="dia">26</div>
+                    <div class="dia">27</div>
+                    <div class="dia">28</div>
+
+                    <div class="dia">29</div>
+                    <div class="dia">30</div>
+                    <div class="dia">31</div>
+
+                </div>
+
+            </div>
+
+        
+
+            <div class="informacion">
+
+                <h2>COMPETICIONES PROGRAMADAS</h2>
+
+                <details id="nov7" data-mes="0">
+                    <summary>7 DE NOVIEMBRE DE 2026</summary>
+                    <p>🏆 Red Bull Batalla Regional Chile Norte - Chile</p>
+                    <p>🏆 Gazir contra Todos - Gijón, España</p>
+                </details>
+
+                <details id="nov14" data-mes="0">
+                    <summary>14 DE NOVIEMBRE DE 2026</summary>
+                    <p>🏆 FMS España - Jornada 1 - Sevilla, España</p>
+                    <p>🏆 FMS Colombia - Jornada 2 - Cali, Colombia</p>
+                    <p>🏆 Gran Final Internacional Supremacía MC - Por confirmar</p>
+                </details>
+
+                <details id="nov21" data-mes="0">
+                    <summary>21 DE NOVIEMBRE DE 2026</summary>
+                    <p>🏆 High Bars - Por confirmar</p>
+                    <p>🏆 FMS Argentina - Jornada 2 - Montevideo, Uruguay</p>
+                    <p>🏆 Red Bull Batalla - Final Nacional México - Ciudad de México</p>
+                </details>
+
+                <details id="nov27" data-mes="0">
+                    <summary>27 DE NOVIEMBRE DE 2026</summary>
+                    <p>🏆 Red Bull Batalla - Final Sudamérica - Bogotá, Colombia</p>
+                </details>
+
+                <details id="nov28" data-mes="0">
+                    <summary>28 DE NOVIEMBRE DE 2026</summary>
+                    <p>🏆 Red Bull Batalla - Final Centroamérica - Bogotá, Colombia</p>
+                    <p>🏆 Batalla de Campeones México - México</p>
+                    <p>🏆 Royal League - Jornada 1 - Valencia, España</p>
+                </details>
+
+                <details id="dic4" data-mes="1">
+                    <summary>4 DE DICIEMBRE DE 2026</summary>
+                    <p>🏆 Freestyle World Cup - Jornada 1 - Colombia</p>
+                </details>
+
+                <details id="dic5" data-mes="1">
+                    <summary>5 DE DICIEMBRE DE 2026</summary>
+                    <p>🏆 Red Bull Batalla - Final Nacional México - Ciudad de México</p>
+                </details>
+
+                <details id="dic6" data-mes="1">
+                    <summary>6 DE DICIEMBRE DE 2026</summary>
+                    <p>🏆 Freestyle World Cup - Jornada 1 - Caracas, Venezuela</p>
+                </details>
+
+                <details id="dic10" data-mes="1">
+                    <summary>10 DE DICIEMBRE DE 2026</summary>
+                    <p>🏆 Freestyle World Cup - Jornada 2 - Monterrey, México</p>
+                </details>
+
+                <details id="dic12" data-mes="1">
+                    <summary>12 DE DICIEMBRE DE 2026</summary>
+                    <p>🏆 Freestyle World Cup - Gran Final - Arena CDMX, México</p>
+                </details>
+
+                <details id="dic26" data-mes="1">
+                    <summary>26 DE DICIEMBRE DE 2026</summary>
+                    <p>🏆 FMS Chile - Jornada 2 - Santiago, Chile</p>
+                </details>
+
+                <details id="ene30" data-mes="2">
+                    <summary>30 DE ENERO DE 2027</summary>
+                    <p>🏆 Freestyle Attack - Por confirmar</p>
+                </details>
+
+                <details id="ene31" data-mes="2">
+                    <summary>31 DE ENERO DE 2027</summary>
+                    <p>🏆 Red Bull Batalla - Final Nacional Chile - Chile</p>
+                </details>
+
+                <details id="feb6" data-mes="3">
+                    <summary>6 DE FEBRERO DE 2027</summary>
+                    <p>🏆 Red Bull Batalla - Final Nacional Chile - Chile</p>
+                </details>
+
+                <details id="feb20" data-mes="3">
+                    <summary>20 DE FEBRERO DE 2027</summary>
+                    <p>🏆 Red Bull Batalla - Final Nacional Estados Unidos - Los Ángeles, EE. UU.</p>
+                    <p>🏆 FMS España - Jornada 3 - Madrid, España</p>
+                </details>
+
+                <details id="feb27" data-mes="3">
+                    <summary>27 DE FEBRERO DE 2027</summary>
+                    <p>🏆 Red Bull Batalla - Final Nacional España - España</p>
+                </details>
+
+                <details id="mar6" data-mes="4">
+                    <summary>6 DE MARZO DE 2027</summary>
+                    <p>🏆 Red Bull Batalla - Final Nacional España - Tenerife, España</p>
+                </details>
+
+                <details id="mar20" data-mes="4">
+                    <summary>20 DE MARZO DE 2027</summary>
+                    <p>🏆 Red Bull Batalla - Final Internacional 2027 - Lima, Perú</p>
+                </details>
+
+            </div>
+
+        </section>
+
+        <p><a href="index.html">Volver al inicio</a></p>
+
+    </main>
+
+    <footer>
+        <p>LICENCIAS</p>
+    </footer>
+
+</body>
+</html>
