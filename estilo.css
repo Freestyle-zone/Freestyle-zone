@@ -214,3 +214,45 @@ img {
                      0 0 30px turquoise;
     }
 }
+
+.footer-fuentes {
+    background-color: #111;
+    border-top: 3px solid blue;
+    padding: 30px 20px;
+    margin-top: 40px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.footer-fuentes h2 {
+    color: red;
+    font-size: 28px;
+}
+
+.fuentes-contenedor {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.fuentes-contenedor h3 {
+    color: rgb(0, 162, 255);
+}
+
+.fuentes-contenedor p {
+    font-size: 15px;
+}
+
+.aviso-fuentes {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.copyright {
+    border-top: 1px solid #444;
+    padding-top: 15px;
+    margin-top: 20px;
+    font-size: 14px;
+}
