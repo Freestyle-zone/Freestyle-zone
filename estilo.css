@@ -256,3 +256,11 @@ img {
     margin-top: 20px;
     font-size: 14px;
 }
+html {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 20px !important;
+    width: auto;
+}
