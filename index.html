@@ -222,7 +222,23 @@ Fuente: Red Bull Batalla
         <label for="colorTexto">white:</label>
         <input type="color" id="colorTexto" value="#ffffff">
     </div>
+<img id="felipe" src="datos/IMAGENES/felipe.jpg" style="
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    z-index: 9999;
+">
 
+<script>
+document.addEventListener("keydown", function(event) {
+    if (event.key === "7") {
+        document.getElementById("felipe").style.display = "block";
+    }
+});
+</script>
     
 <footer class="footer-fuentes">
     <h2>FUENTES Y CRÉDITOS</h2>
