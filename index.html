@@ -320,6 +320,7 @@ Fuente: Red Bull Batalla
     z-index: 99999;
 ">
 
+
 <script>
 document.addEventListener("keydown", function(event) {
     if (event.key === "7") {
@@ -332,11 +333,10 @@ const lista = document.getElementById("lista-comentarios");
 const campoNombre = document.getElementById("nombre-comentario");
 const campoTexto = document.getElementById("texto-comentario");
 
-
+// CONTRASEÑA DEL ADMINISTRADOR
 const CLAVE_ADMIN = "FELIPE77";
 
 let comentarios = JSON.parse(localStorage.getItem("comentariosFreestyle")) || [];
-
 
 let usuarioId = localStorage.getItem("usuarioFreestyle");
 
@@ -344,11 +344,14 @@ if (!usuarioId) {
     usuarioId = (window.crypto && crypto.randomUUID)
         ? crypto.randomUUID()
         : String(Date.now()) + Math.random().toString(36).slice(2);
+
     localStorage.setItem("usuarioFreestyle", usuarioId);
 }
 
+// Recuperar el nombre guardado
 campoNombre.value = localStorage.getItem("nombreFreestyle") || "";
 
+// Guardar el nombre cuando se modifica
 campoNombre.addEventListener("input", function() {
     localStorage.setItem("nombreFreestyle", campoNombre.value);
 });
@@ -373,7 +376,7 @@ function mostrarComentarios() {
         tarjeta.appendChild(texto);
         tarjeta.appendChild(fecha);
 
-
+        // El autor puede eliminar su propio comentario
         if (comentario.autorId === usuarioId) {
             const eliminar = document.createElement("button");
             eliminar.textContent = "Eliminar";
@@ -384,16 +387,19 @@ function mostrarComentarios() {
             });
 
             tarjeta.appendChild(eliminar);
+
         } else {
+            // El administrador puede eliminar comentarios ajenos
             const eliminarAdmin = document.createElement("button");
             eliminarAdmin.textContent = "Eliminar (administrador)";
 
             eliminarAdmin.addEventListener("click", function() {
-                const clave = prompt("FELIPE77:");
+                const clave = prompt("Introduce la contraseña de administrador:");
 
-                if (clave === CONTRASEÑA) {
+                if (clave === CLAVE_ADMIN) {
                     comentarios.splice(indice, 1);
                     guardarComentarios();
+                    alert("Comentario eliminado correctamente.");
                 } else if (clave !== null) {
                     alert("Contraseña incorrecta.");
                 }
@@ -411,6 +417,7 @@ function guardarComentarios() {
     mostrarComentarios();
 }
 
+// Publicar comentarios
 formulario.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -436,6 +443,7 @@ formulario.addEventListener("submit", function(event) {
 
 mostrarComentarios();
 </script>
+
     
 <footer class="footer-fuentes">
     <h2>FUENTES Y CRÉDITOS</h2>
