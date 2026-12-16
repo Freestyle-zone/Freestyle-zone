@@ -389,9 +389,9 @@ function mostrarComentarios() {
             eliminarAdmin.textContent = "Eliminar (administrador)";
 
             eliminarAdmin.addEventListener("click", function() {
-                const clave = prompt("FELIPE77");
+                const clave = prompt("FELIPE77:");
 
-                if (clave === FELIPE77) {
+                if (clave === CONTRASEÑA) {
                     comentarios.splice(indice, 1);
                     guardarComentarios();
                 } else if (clave !== null) {
