@@ -307,6 +307,7 @@ Fuente: Red Bull Batalla
         <label for="colorTexto">white:</label>
         <input type="color" id="colorTexto" value="#ffffff">
     </div>
+
 <img id="felipe" src="datos/IMAGENES/felipe.png" style="
     display: none;
     position: fixed;
@@ -328,8 +329,29 @@ document.addEventListener("keydown", function(event) {
 
 const formulario = document.getElementById("formulario-comentarios");
 const lista = document.getElementById("lista-comentarios");
+const campoNombre = document.getElementById("nombre-comentario");
+const campoTexto = document.getElementById("texto-comentario");
+
+
+const CLAVE_ADMIN = "FELIPE77";
 
 let comentarios = JSON.parse(localStorage.getItem("comentariosFreestyle")) || [];
+
+
+let usuarioId = localStorage.getItem("usuarioFreestyle");
+
+if (!usuarioId) {
+    usuarioId = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : String(Date.now()) + Math.random().toString(36).slice(2);
+    localStorage.setItem("usuarioFreestyle", usuarioId);
+}
+
+campoNombre.value = localStorage.getItem("nombreFreestyle") || "";
+
+campoNombre.addEventListener("input", function() {
+    localStorage.setItem("nombreFreestyle", campoNombre.value);
+});
 
 function mostrarComentarios() {
     lista.innerHTML = "";
@@ -347,18 +369,38 @@ function mostrarComentarios() {
         const fecha = document.createElement("small");
         fecha.textContent = comentario.fecha;
 
-        const eliminar = document.createElement("button");
-        eliminar.textContent = "Eliminar";
-
-        eliminar.addEventListener("click", function() {
-            comentarios.splice(indice, 1);
-            guardarComentarios();
-        });
-
         tarjeta.appendChild(nombre);
         tarjeta.appendChild(texto);
         tarjeta.appendChild(fecha);
-        tarjeta.appendChild(eliminar);
+
+
+        if (comentario.autorId === usuarioId) {
+            const eliminar = document.createElement("button");
+            eliminar.textContent = "Eliminar";
+
+            eliminar.addEventListener("click", function() {
+                comentarios.splice(indice, 1);
+                guardarComentarios();
+            });
+
+            tarjeta.appendChild(eliminar);
+        } else {
+            const eliminarAdmin = document.createElement("button");
+            eliminarAdmin.textContent = "Eliminar (administrador)";
+
+            eliminarAdmin.addEventListener("click", function() {
+                const clave = prompt("Introduce la contraseña de administrador:");
+
+                if (clave === FELIPE77) {
+                    comentarios.splice(indice, 1);
+                    guardarComentarios();
+                } else if (clave !== null) {
+                    alert("Contraseña incorrecta.");
+                }
+            });
+
+            tarjeta.appendChild(eliminarAdmin);
+        }
 
         lista.appendChild(tarjeta);
     });
@@ -372,19 +414,24 @@ function guardarComentarios() {
 formulario.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const nombre = document.getElementById("nombre-comentario").value.trim();
-    const texto = document.getElementById("texto-comentario").value.trim();
+    const nombre = campoNombre.value.trim();
+    const texto = campoTexto.value.trim();
 
     if (nombre === "" || texto === "") return;
+
+    localStorage.setItem("nombreFreestyle", nombre);
 
     comentarios.push({
         nombre: nombre,
         texto: texto,
-        fecha: new Date().toLocaleString("es-ES")
+        fecha: new Date().toLocaleString("es-ES"),
+        autorId: usuarioId
     });
 
     guardarComentarios();
-    formulario.reset();
+
+    // Limpiar solo el comentario, conservar el nombre
+    campoTexto.value = "";
 });
 
 mostrarComentarios();
